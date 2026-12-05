@@ -266,6 +266,7 @@
                         { "id": "opt_inc", "label": "++ (инкремент)" },
                         { "id": "opt_dec", "label": "-- (декремент)" },
                         { "id": "opt_neg", "label": "*(-1) (смена знака)" },
+                        { "id": "opt_abs", "label": "| | (модуль)" },
                         { "id": "opt_mod", "label": "% (остаток от деления)" }
                     ]
                 },
@@ -333,6 +334,11 @@
                     "commandId": "cmd_NegReg",
                     "label": "Reg *(-1)",
                     "tags": ["opt_neg"]
+                },
+                {
+                    "commandId": "cmd_AbsReg",
+                    "label": "|Reg|",
+                    "tags": ["opt_abs"]
                 },
                 {
                     "commandId": "cmd_ModRegReg",
@@ -1414,6 +1420,27 @@
                 }
             ],
             "opcode": "0x42",
+            "length": 2
+        },
+        "cmd_AbsReg": {
+            "name": "AbsReg",
+            "nodeType": "function",
+            "visual": {
+                "color": "#f59e0b"
+            },
+            "control": {
+                "in": "exec_in",
+                "out": "exec_out"
+            },
+            "fields": [
+                {
+                    "name": "Register",
+                    "type": "reg",
+                    "dir": "inout",
+                    "portId": "in"
+                }
+            ],
+            "opcode": "0x4F",
             "length": 2
         },
         "cmd_NotReg": {

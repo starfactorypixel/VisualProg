@@ -302,6 +302,12 @@
       ]
     },
     {
+      "code"  : "0x4F",
+      "length": 2,
+      "name"  : "AbsReg",
+      "format": [ {"name": "reg", "type": "reg"} ]
+    },
+    {
       "code"  : "0x60",
       "length": 2,
       "name"  : "NotReg",
